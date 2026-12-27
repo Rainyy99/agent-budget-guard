@@ -150,7 +150,3 @@ Roadmap: multi-token escrow, periodic/rolling budgets, per-category merchant pol
 - **Innovation (25):** spending guardrails enforced by contract, and every policy-checked attempt by a registered agent to break them leaves a durable stored rejection receipt — not a prompt, not a server. It records what was refused, and why.
 - **Market fit (25):** the buyer is anyone giving an agent the ability to pay. Full keys vs manual approval is a real, current dilemma; today it serves allowlisted funded Stellar accounts, native XLM, up to 16 recipients per agent, and the rejected-attempt history is an audit feature owners actually want.
 - **Code quality (20):** one small contract, one responsibility; stable reason codes in the spec; tested invariants (`spent ≤ funded ≤ budget_total`); structured events for indexers; the demo CLI doubles as a readable integration test.
-
-## Team and license
-
-Built during Stellar Hacks: Full Orbit by `<TEAM>` **[DECISION: Rainyyy/Musa — team name]**. License: `<LICENSE>` **[DECISION: Rainyyy/Musa — license]**.

@@ -1,6 +1,6 @@
 # Agent Budget Guard
 
-**A Soroban escrow that lets an AI agent spend on Stellar testnet inside owner-set guardrails — total budget, per-transaction cap, recipient allowlist, expiry, and a kill-switch — and records every attempt, executed or rejected, as an on-chain receipt.**
+**A Soroban escrow that lets an AI agent spend on Stellar testnet inside owner-set guardrails — total budget, per-transaction cap, recipient allowlist, expiry, and a kill-switch — and records every policy-checked attempt by a registered agent, executed or rejected, as a stored on-chain receipt.**
 
 Built for Stellar Hacks: Full Orbit. Testnet only; no real funds anywhere in this project.
 
@@ -11,14 +11,14 @@ An AI agent that can pay (for APIs, data, compute, merchants) today gets one of 
 1. **Full wallet keys** — a prompt-injected, looping, or compromised agent can drain the whole balance to any address.
 2. **Manual approval per transaction** — safe, but it kills the autonomy that made the agent worth running, and it does not work while the owner sleeps.
 
-Agent Budget Guard is the policy layer between them. The owner sets the guardrails once, funds an escrow, and the agent moves freely *inside* the guardrails. The contract enforces them — not a prompt, not a server the agent can talk into breaking them. And an attempt to break the guardrails does not vanish: the contract records it as a `PaymentRejected` receipt with a permanent transaction hash the owner can audit afterwards.
+Agent Budget Guard is the policy layer between them. The owner sets the guardrails once, funds an escrow, and the agent moves freely *inside* the guardrails. The contract enforces them — not a prompt, not a server the agent can talk into breaking them. And an attempt to break the guardrails does not vanish: the contract records it as a durable stored `PaymentRejected` receipt with a transaction hash the owner can audit afterwards.
 
 ## Who it is for
 
 - **Owner** — an individual or team running one or more spending agents. Sets budget, caps, allowlist, and expiry; funds the escrow; can revoke instantly and withdraw whatever is unspent. The owner **cannot pay on the agent's behalf**: there is no owner-pay function, and the owner's signature does not satisfy agent authorization.
 - **Agent** — an AI process with its own Stellar keypair. It signs every `attempt_pay` itself (`agent.require_auth()` in the contract) and pays its own transaction fees, including for rejected attempts.
 - **Merchant** — an allowlisted recipient (API/data/service provider). Passive; signs nothing.
-- **Auditor / owner after the fact** — reads the receipt of every attempt, `PaymentExecuted` or `PaymentRejected` with its reason code.
+- **Auditor / owner after the fact** — reads the receipt of every policy-checked attempt by a registered agent, `PaymentExecuted` or `PaymentRejected` with its reason code.
 
 ## How it works
 
@@ -38,7 +38,7 @@ Two ceilings, deliberately: `budget_total` is policy ("this agent may spend at m
 
 ### Rejected attempts are receipts, not errors
 
-`attempt_pay` is the only path money leaves escrow to a merchant. A policy violation does **not** throw an error and does **not** move funds. The contract returns a receipt with status `Rejected`, emits a `PaymentRejected` event with a `reason_code`, and the transaction itself succeeds on the ledger — so every rejection has a **permanent tx hash** you can open in the explorer. `spent` and merchant balances do not change.
+`attempt_pay` is the only path money leaves escrow to a merchant. A policy violation does **not** throw an error and does **not** move funds. The contract returns a receipt with status `Rejected`, emits a `PaymentRejected` event with a `reason_code`, and the transaction itself succeeds on the ledger — so every rejection has a durable stored receipt and a tx hash you can open in the explorer. `spent` and merchant balances do not change.
 
 > Reading the evidence below: a rejection transaction shows as *successful* in the explorer because the contract recorded the rejection as a receipt instead of failing the transaction. The payment was rejected; the record of it is what succeeded.
 
@@ -146,9 +146,9 @@ Roadmap: multi-token escrow, periodic/rolling budgets, per-category merchant pol
 
 ## Why this fits the judging criteria
 
-- **Working product (30):** deployed on testnet with a one-command demo that runs the full story, including three on-chain rejection receipts and withdrawal of unspent funds. Evidence table above; `cargo test` covers every reason code.
-- **Innovation (25):** spending guardrails enforced by contract, and every attempt to break them leaves a permanent rejection receipt — not a prompt, not a server. Built for the agent-payments direction Stellar is opening up.
-- **Market fit (25):** the buyer is anyone giving an agent the ability to pay. Full keys vs manual approval is a real, current dilemma; this drops in front of any allowlisted merchant, and the rejected-attempt history is an audit feature owners actually want.
+- **Working product (30):** deployed on testnet with a one-command demo that runs the full story, including three on-chain rejection receipts and withdrawal of unspent funds. Evidence table above; `cargo test` covers rejection reasons 3 to 9.
+- **Innovation (25):** spending guardrails enforced by contract, and every policy-checked attempt by a registered agent to break them leaves a durable stored rejection receipt — not a prompt, not a server. It records what was refused, and why.
+- **Market fit (25):** the buyer is anyone giving an agent the ability to pay. Full keys vs manual approval is a real, current dilemma; today it serves allowlisted funded Stellar accounts, native XLM, up to 16 recipients per agent, and the rejected-attempt history is an audit feature owners actually want.
 - **Code quality (20):** one small contract, one responsibility; stable reason codes in the spec; tested invariants (`spent ≤ funded ≤ budget_total`); structured events for indexers; the demo CLI doubles as a readable integration test.
 
 ## Team and license

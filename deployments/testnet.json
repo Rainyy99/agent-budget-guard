@@ -1,0 +1,103 @@
+{
+  "network": "testnet",
+  "contractId": "CDVG5HJHAF23WMWPQOFB2FF22NIAGEVJQFA4RGDV4N4K4574KQTIWYUP",
+  "tokenSacId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "actors": {
+    "owner": "GAVBALZAMXPJXCYG43LJDKE6WEHXFYK6OQOMJ6WQENYOOK6WB5EBEH4E",
+    "agent": "GCLYTQMO3T7D4VAOZ5WXYVGA4CMXRXUTVYQX3RE73SYJOFPMCKZWAT4Y",
+    "merchant": "GBMY6MXJYAJOYKHXTRDVS4GW3NWDF2PGVWO2ARQYXZFRL4C5ZXZJSDT3",
+    "stranger": "GDTPYRT4IM5PVHS5ZX5RDJFGHUGUWWTNORV63WHIU7GMVL2HFN2YOF2K"
+  },
+  "steps": [
+    {
+      "step": "deploy",
+      "result": "CDVG5HJHAF23WMWPQOFB2FF22NIAGEVJQFA4RGDV4N4K4574KQTIWYUP",
+      "txHash": "24c31633ea82491c09dcad259acef734f4d99cfb8d119411880d79edb9431510"
+    },
+    {
+      "step": "create_agent budget=50 per-tx=5",
+      "result": "policy stored",
+      "txHash": "964d1ecc76651a381d1201d8113f6b4262942595c3ce3c43b0dd53b7df1f1f88"
+    },
+    {
+      "step": "fund_agent 50 XLM",
+      "result": "funded=500000000",
+      "txHash": "0c7e6d823dcf158cb9082e5cf60d6295661ed74fc1c9343b413cff390bc012fe"
+    },
+    {
+      "step": "attempt_pay 3 XLM allowlisted",
+      "result": "Executed reason=0 receipt=1",
+      "txHash": "100f16d834f098c4b2a7522a247c4942498abf714b3dfc317e2a19fea55c5c8c"
+    },
+    {
+      "step": "attempt_pay 6 XLM over per-tx cap",
+      "result": "Rejected reason=7 receipt=2",
+      "txHash": "dfc463b6a468e48a5ac0c8090f685a9516a3e6e56ff800ea7b403447f0304829"
+    },
+    {
+      "step": "attempt_pay 1 XLM non-allowlisted",
+      "result": "Rejected reason=6 receipt=3",
+      "txHash": "789e2ac6be61643963289b0b7acecb76a4af8689867adfda910bd16c5ad4eeb9"
+    },
+    {
+      "step": "revoke_agent",
+      "result": "kill-switch on",
+      "txHash": "1f9e1047a85552052f4db2726cd8493b41931e3f86cd39240f2b91c467df376d"
+    },
+    {
+      "step": "attempt_pay 1 XLM after revoke",
+      "result": "Rejected reason=3 receipt=4",
+      "txHash": "57fdee41787d168e2679662698b5efefe07d880b7693f18374efa74f931e2087"
+    },
+    {
+      "step": "withdraw_unspent 47 XLM",
+      "result": "funded=30000000",
+      "txHash": "2a185ed664c5d65cca68b1109eae2b91dc62f20f933ab8ae3a5d3f2e85716594"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "1",
+      "status": "Executed",
+      "reason": 0,
+      "agent": "GCLYTQMO3T7D4VAOZ5WXYVGA4CMXRXUTVYQX3RE73SYJOFPMCKZWAT4Y",
+      "recipient": "GBMY6MXJYAJOYKHXTRDVS4GW3NWDF2PGVWO2ARQYXZFRL4C5ZXZJSDT3",
+      "amount": "30000000",
+      "budgetRemaining": "470000000"
+    },
+    {
+      "id": "2",
+      "status": "Rejected",
+      "reason": 7,
+      "agent": "GCLYTQMO3T7D4VAOZ5WXYVGA4CMXRXUTVYQX3RE73SYJOFPMCKZWAT4Y",
+      "recipient": "GBMY6MXJYAJOYKHXTRDVS4GW3NWDF2PGVWO2ARQYXZFRL4C5ZXZJSDT3",
+      "amount": "60000000",
+      "budgetRemaining": "470000000"
+    },
+    {
+      "id": "3",
+      "status": "Rejected",
+      "reason": 6,
+      "agent": "GCLYTQMO3T7D4VAOZ5WXYVGA4CMXRXUTVYQX3RE73SYJOFPMCKZWAT4Y",
+      "recipient": "GDTPYRT4IM5PVHS5ZX5RDJFGHUGUWWTNORV63WHIU7GMVL2HFN2YOF2K",
+      "amount": "10000000",
+      "budgetRemaining": "470000000"
+    },
+    {
+      "id": "4",
+      "status": "Rejected",
+      "reason": 3,
+      "agent": "GCLYTQMO3T7D4VAOZ5WXYVGA4CMXRXUTVYQX3RE73SYJOFPMCKZWAT4Y",
+      "recipient": "GBMY6MXJYAJOYKHXTRDVS4GW3NWDF2PGVWO2ARQYXZFRL4C5ZXZJSDT3",
+      "amount": "10000000",
+      "budgetRemaining": "470000000"
+    }
+  ],
+  "finalState": {
+    "spentXlm": "3",
+    "attemptCount": 4,
+    "escrowEmpty": true
+  },
+  "generatedAt": "2026-12-26T05:18:07.961Z",
+  "wasmHash": "1c8f80861362a9c133fe477bfec50a1023bf66deacb0705a17868594f5f9a628"
+}

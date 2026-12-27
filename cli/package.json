@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.0.0",
+    "undici": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "agent-budget-guard-cli",
+  "private": true,
+  "scripts": {
+    "demo": "node src/demo.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

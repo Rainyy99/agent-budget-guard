@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.0.0",
+    "undici": "^7.0.0"
+  },
+  "description": "Soroban escrow that lets an AI agent spend on Stellar testnet inside owner-set guardrails, recording every attempt as an on-chain receipt.",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "agent-budget-guard",
+  "private": true,
+  "scripts": {
+    "demo": "node cli/src/demo.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
